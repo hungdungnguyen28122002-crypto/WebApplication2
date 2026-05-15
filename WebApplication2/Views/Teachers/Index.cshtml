@@ -1,0 +1,96 @@
+@model IEnumerable<WebApplication2.Models.Teacher>
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Quản lý Giáo viên";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Lấy Role từ Session để phân quyền hiển thị
+    var userRole = HttpContextAccessor.HttpContext.Session.GetString("Role");
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-primary fw-bold mb-0">QUẢN LÝ GIÁO VIÊN</h2>
+            <p class="text-muted mb-0">Danh sách cán bộ giảng dạy trong hệ thống</p>
+        </div>
+
+        @* Phân quyền: Chỉ Admin mới thấy nút Thêm mới *@
+        @if (userRole == "Admin")
+        {
+            <a asp-action="Create" class="btn btn-success shadow-sm">
+                <i class="fas fa-plus-circle me-1"></i> Thêm giáo viên mới
+            </a>
+        }
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">Họ và tên</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Chuyên môn</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        @* Xử lý lỗi dòng 48: Kiểm tra null trước khi cắt chuỗi Substring *@
+                                        <div class="avatar-sm me-3 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 35px; height: 35px; font-weight: bold;">
+                                            @if (!string.IsNullOrEmpty(item.FullName))
+                                            {
+                                                @item.FullName.Substring(0, 1).ToUpper()
+                                            }
+                                            else
+                                            {
+                                                @:?
+                                            }
+                                        </div>
+                                        <span class="fw-bold">@(item.FullName ?? "Chưa rõ tên")</span>
+                                    </div>
+                                </td>
+                                <td>@item.Email</td>
+                                <td>@item.Phone</td>
+                                <td>
+                                    <span class="badge rounded-pill bg-info text-dark">@item.Subject</span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group border rounded shadow-sm bg-white">
+                                        <a asp-action="Edit" asp-route-id="@item.TeacherId" class="btn btn-sm text-primary border-end px-3">Sửa</a>
+                                        <a asp-action="Details" asp-route-id="@item.TeacherId" class="btn btn-sm text-info border-end px-3">Chi tiết</a>
+
+                                        @* Sửa lỗi logic khối if lồng nhau *@
+                                        @if (userRole == "Admin")
+                                        {
+                                            <a asp-action="Delete" asp-route-id="@item.TeacherId" class="btn btn-sm text-danger px-3">Xóa</a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="fas fa-user-slash fa-3x mb-3 d-block"></i>
+                                Chưa có dữ liệu giáo viên nào được cập nhật.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

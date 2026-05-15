@@ -1,0 +1,45 @@
+@model WebApplication2.Models.Class
+
+@{
+    ViewData["Title"] = "Xóa lớp học";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="text-danger"><i class="fas fa-exclamation-triangle"></i> Xóa lớp học</h1>
+            <h3 class="text-muted">Bạn có chắc chắn muốn xóa lớp học này không?</h3>
+            <hr />
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4 text-secondary">Mã Lớp</dt>
+                        <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.ClassId)</dd>
+
+                        <dt class="col-sm-4 text-secondary">Tên Lớp</dt>
+                        <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.ClassName)</dd>
+
+                        <dt class="col-sm-4 text-secondary">Giáo viên chủ nhiệm</dt>
+                        @* Sửa lỗi dòng 21: Thay TeacherName thành FullName *@
+                        <dd class="col-sm-8 text-primary">
+                            @(Model.Teacher?.FullName ?? "Chưa phân công")
+                        </dd>
+                    </dl>
+
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="ClassId" />
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="fas fa-trash-alt"></i> Xác nhận Xóa
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary px-4">
+                                <i class="fas fa-undo"></i> Hủy
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+﻿@model WebApplication2.Models.Student
+
+@{
+    ViewData["Title"] = "Thêm học sinh vào lớp";
+}
+
+<div class="container mt-4">
+    <h1>Thêm học sinh mới</h1>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="StudentName" class="control-label">Họ và Tên</label>
+                    <input asp-for="StudentName" class="form-control" placeholder="Nhập tên học sinh" />
+                    <span asp-validation-for="StudentName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="control-label">Email liên lạc</label>
+                    <input asp-for="Email" class="form-control" type="email" placeholder="example@gmail.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                @* CHỨC NĂNG CHỌN LỚP: Thay thế cho BirthDate bị lỗi *@
+                <div class="form-group mb-4">
+                    <label asp-for="ClassId" class="control-label">Phân vào lớp học</label>
+                    <select asp-for="ClassId" class="form-control" asp-items="ViewBag.ClassId">
+                        <option value="">-- Chọn lớp học --</option>
+                    </select>
+                    <span asp-validation-for="ClassId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary px-4">Lưu học sinh</button>
+                    <a asp-action="Index" class="btn btn-secondary px-4 ms-2">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

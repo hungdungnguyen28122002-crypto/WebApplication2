@@ -1,0 +1,46 @@
+@model WebApplication2.Models.Class
+
+@{
+    ViewData["Title"] = "Tạo mới lớp học";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Thêm Lớp Học Mới</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="ClassName" class="form-label fw-bold">Tên Lớp Học</label>
+                            <input asp-for="ClassName" class="form-control" placeholder="Nhập tên lớp..." />
+                            <span asp-validation-for="ClassName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TeacherId" class="form-label fw-bold">Giáo viên chủ nhiệm</label>
+                            <select asp-for="TeacherId" class="form-select" asp-items="ViewBag.TeacherId">
+                                <option value="">-- Chọn giáo viên --</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Lưu lại</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại danh sách</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

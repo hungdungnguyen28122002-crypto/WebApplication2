@@ -1,0 +1,34 @@
+@model WebApplication2.Models.Student
+
+@{
+    ViewData["Title"] = "Xóa học sinh";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger">Xóa học sinh</h1>
+    <h3>Bạn có chắc chắn muốn xóa học sinh này không?</h3>
+    <hr />
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Mã SV</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.StudentId)</dd>
+
+                <dt class="col-sm-3">Họ và Tên</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.StudentName)</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+                <dt class="col-sm-3">Lớp học</dt>
+                <dd class="col-sm-9">@(Model.Class?.ClassName ?? "Chưa phân lớp")</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="StudentId" />
+                <button type="submit" class="btn btn-danger px-4">Xác nhận Xóa</button>
+                <a asp-action="Index" class="btn btn-secondary px-4 ms-2">Quay lại</a>
+            </form>
+        </div>
+    </div>
+</div>

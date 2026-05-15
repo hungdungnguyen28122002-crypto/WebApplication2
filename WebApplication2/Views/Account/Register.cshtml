@@ -1,0 +1,81 @@
+﻿@model WebApplication2.Models.User
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h4 class="font-weight-light my-1">TẠO TÀI KHOẢN MỚI</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle"></i> @ViewBag.Error
+                            </div>
+                        }
+
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <label class="small mb-1 fw-bold">Họ và tên</label>
+                                <input asp-for="FullName" class="form-control" placeholder="Nhập họ tên đầy đủ" required />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small mb-1 fw-bold">Địa chỉ Email</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="example@gmail.com" required />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="small mb-1 fw-bold">Tên đăng nhập</label>
+                                <input asp-for="Username" class="form-control" placeholder="Username" required />
+                                <span asp-validation-for="Username" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small mb-1 fw-bold">Vai trò</label>
+                                <select asp-for="Role" class="form-select">
+                                    <option value="Học sinh">Học sinh</option>
+                                    <option value="Giáo viên">Giáo viên</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="small mb-1 fw-bold">Mật khẩu</label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Tối thiểu 6 ký tự" required />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mt-4 mb-0">
+                            <button type="submit" class="btn btn-success w-100 py-2 fw-bold">ĐĂNG KÝ NGAY</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3">
+                    <div class="small">
+                        <a asp-action="Login" class="text-decoration-none text-success">Đã có tài khoản? Quay lại Đăng nhập</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
